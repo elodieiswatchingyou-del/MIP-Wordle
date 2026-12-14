@@ -46,7 +46,7 @@ public final class WordChecker {
 
         for (int i = 0; i < 5; i++) {
             if (guess.charAt(i) == answer.charAt(i)) {
-                result[i] = "🟩";
+                result[i] = "G";
             } else {
                 remaining[answer.charAt(i) - 'A']++;
             }
@@ -58,10 +58,10 @@ public final class WordChecker {
             }
             int index = guess.charAt(i) - 'A';
             if (remaining[index] > 0) {
-                result[i] = "🟨";
+                result[i] = "Y";
                 remaining[index]--;
             } else {
-                result[i] = "⬛";
+                result[i] = "B";
             }
         }
         return result;
