@@ -1,0 +1,17 @@
+name: MIP-Wordle
+version: 1.0.0
+main: com.enigma.mipwordle.MIPWordle
+api-version: '1.21'
+description: Shared multiplayer Wordle terminal for the MIP map.
+author: Enigma
+
+commands:
+  mipwordle:
+    description: Controls the MIP Wordle terminal.
+    usage: /mipwordle <start|reset|status>
+    permission: mipwordle.admin
+
+permissions:
+  mipwordle.admin:
+    description: Allows managing the MIP Wordle terminal.
+    default: op
