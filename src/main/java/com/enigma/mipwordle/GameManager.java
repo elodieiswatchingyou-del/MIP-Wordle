@@ -79,6 +79,10 @@ public final class GameManager {
         return active && !solved && isInRange(player.getLocation());
     }
 
+    public void submitGuessAsync(Player player, String rawGuess) {
+        Bukkit.getScheduler().runTask(plugin, () -> submitGuess(player, rawGuess));
+    }
+
     public void submitGuess(Player player, String rawGuess) {
         if (!isListening(player)) {
             return;
