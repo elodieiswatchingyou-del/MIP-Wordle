@@ -53,9 +53,9 @@ public final class GameManager {
         broadcast(Component.text("系统已启动词汇验证程序。", NamedTextColor.WHITE));
         broadcast(Component.text("请输入一个由五个字母组成的有效英文单词。", NamedTextColor.WHITE));
         broadcast(Component.text("系统将根据输入结果提供匹配反馈：", NamedTextColor.WHITE));
-        broadcast(Component.text("🟩 绿色：字母及其位置均正确。", NamedTextColor.GREEN));
-        broadcast(Component.text("🟨 黄色：字母正确，但位置错误。", NamedTextColor.YELLOW));
-        broadcast(Component.text("⬛ 灰色：该字母不包含在目标单词中。", NamedTextColor.GRAY));
+        broadcast(Component.text("■ ", NamedTextColor.GREEN).append(Component.text("绿色：字母及其位置均正确。", NamedTextColor.WHITE)));
+        broadcast(Component.text("■ ", NamedTextColor.YELLOW).append(Component.text("黄色：字母正确，但位置错误。", NamedTextColor.WHITE)));
+        broadcast(Component.text("■ ", NamedTextColor.DARK_GRAY).append(Component.text("灰色：该字母不包含在目标单词中。", NamedTextColor.WHITE)));
         broadcast(Component.text("请根据每次反馈调整输入，直至完成词汇匹配。", NamedTextColor.WHITE));
         broadcast(Component.text("验证成功后，将显示监控室访问密码。", NamedTextColor.WHITE));
     }
@@ -97,9 +97,17 @@ public final class GameManager {
         String[] feedback = checker.evaluate(guess, ANSWER);
         board.add(feedback);
 
-        broadcast(Component.text(player.getName() + "：", NamedTextColor.AQUA)
-                .append(Component.text(guess + "  ", NamedTextColor.WHITE))
-                .append(Component.text(String.join("", feedback), NamedTextColor.WHITE)));
+        Component resultLine = Component.text(player.getName() + "：", NamedTextColor.AQUA)
+                .append(Component.text(guess + "  ", NamedTextColor.WHITE));
+        for (String mark : feedback) {
+            NamedTextColor color = switch (mark) {
+                case "G" -> NamedTextColor.GREEN;
+                case "Y" -> NamedTextColor.YELLOW;
+                default -> NamedTextColor.DARK_GRAY;
+            };
+            resultLine = resultLine.append(Component.text("■", color));
+        }
+        broadcast(resultLine);
 
         if (guess.equals(ANSWER)) {
             solved = true;
